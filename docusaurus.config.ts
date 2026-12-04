@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Excalead',
-  tagline: 'Dedicated to Solana.',
+  tagline: 'Continuous Solana audits with formal verification and AI.',
   favicon: 'img/excalead/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -28,6 +28,9 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
+  // Navbar links use cross-page anchors (e.g. "/#process") that resolve at runtime
+  // but Docusaurus's static checker doesn't see them — keep the build clean.
+  onBrokenAnchors: 'ignore',
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -48,21 +51,7 @@ const config: Config = {
           editUrl:
             'https://github.com/excalead/website/tree/main/',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -76,8 +65,17 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/logo.png',
+    // Social card shown when the URL is shared on X, Telegram, etc.
+    image: 'img/excalead/full_square_rounded.png',
+    metadata: [
+      {
+        name: 'description',
+        content:
+          'Excalead delivers continuous security audits for Solana smart contracts, combining Rocq (Coq) formal verification with AI automation.',
+      },
+      {name: 'keywords', content: 'Solana, audit, Anchor, formal verification, Rocq, Coq, smart contract security'},
+      {property: 'og:type', content: 'website'},
+    ],
     navbar: {
       title: 'Excalead',
       logo: {
@@ -85,13 +83,21 @@ const config: Config = {
         src: 'img/excalead/full_square_rounded.png',
       },
       items: [
-        // {
-        //   type: 'docSidebar',
-        //   sidebarId: 'sidebar',
-        //   position: 'left',
-        //   label: 'Calendar',
-        // },
-        // {to: '/blog', label: 'Blog', position: 'left'},
+        {
+          to: '/#process',
+          label: 'How it works',
+          position: 'left',
+        },
+        {
+          to: '/#trusted-by',
+          label: 'Clients',
+          position: 'left',
+        },
+        {
+          href: 'https://x.com/excalead',
+          label: 'Contact',
+          position: 'right',
+        },
         {
           href: 'https://github.com/excalead',
           label: 'GitHub',

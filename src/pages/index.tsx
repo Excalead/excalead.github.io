@@ -10,22 +10,22 @@ import styles from './index.module.css';
 // 🐧 CONFIGURATION & DATA
 // -------------------------------------------------------
 
+const CONTACT_URL = 'https://x.com/excalead';
+
 const FEATURES = [
   {
     title: 'Continuous Security',
-    // You can replace these Emojis with your Penguin Icons (e.g., <img src="/img/penguin_guard.png" />)
-    // icon: '🐧🛡️', 
     icon: (
       <img
         src={require('@site/static/img/excalead/ILLU_1.png').default}
-        alt="Penguin Guard"
+        alt="Penguin standing guard, illustrating continuous protection"
         style={{ height: 180 }}
       />
     ),
     description: (
       <>
-        Smart contract audits should not be episodic. We offer 
-        <strong> subscription-based auditing</strong> ensuring your code is verified 
+        Smart contract audits should not be episodic. We offer
+        <strong> subscription-based auditing</strong> ensuring your code is verified
         continuously as it evolves, not just once before launch.
       </>
     ),
@@ -35,14 +35,14 @@ const FEATURES = [
     icon: (
       <img
         src={require('@site/static/img/excalead/ILLU_2.png').default}
-        alt="Penguin Guard"
+        alt="Penguin writing mathematical proofs, illustrating formal verification with AI"
         style={{ height: 180 }}
       />
     ),
     description: (
       <>
-        We combine the mathematical rigor of the <strong>Rocq (Coq) Prover</strong> with 
-        the speed of AI automation. Prove your high-level logic matches your implementation 
+        We combine the mathematical rigor of the <strong>Rocq (Coq) Prover</strong> with
+        the speed of AI automation. Prove your high-level logic matches your implementation
         and avoid vulnerabilities.
       </>
     ),
@@ -52,7 +52,7 @@ const FEATURES = [
     icon: (
       <img
         src={require('@site/static/img/excalead/ILLU_3.png').default}
-        alt="Penguin Guard"
+        alt="Penguin holding the Solana logo, illustrating Solana-native focus"
         style={{ height: 180 }}
       />
     ),
@@ -108,13 +108,23 @@ function HomepageHeader() {
           {/* {siteConfig.tagline} */}
           Dedicated to Solana. Formal Verification & AI.
         </p>
-        <div className={styles.buttons} style={{ marginTop: '50px' }}>
+        <div className={styles.heroBadge}>
+          🏆 Honorable Mention @{' '}
+          <a
+            href="https://blog.colosseum.com/announcing-the-winners-of-the-solana-cypherpunk-hackathon/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Solana Cypherpunk Hackathon
+          </a>
+        </div>
+        <div className={styles.buttons} style={{ marginTop: '40px' }}>
           <Link
             className="button button--secondary button--lg"
             style={{marginTop: '8px'}}
-            to="mailto:contact@excalead.com"
+            to={CONTACT_URL}
           >
-            Start Your Audit 🕵️
+            DM us on X 🕵️
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
@@ -153,7 +163,7 @@ function Feature({icon, title, description}) {
 
 function ProcessSection() {
   return (
-    <div className={clsx(styles.processSection)}>
+    <div id="process" className={clsx(styles.processSection)}>
       <div className="container text--center" style={{ marginBottom: '2rem', marginTop: '2rem' }}>
         <Heading
           as="h2"
@@ -178,6 +188,13 @@ function ProcessSection() {
             </div>
           ))}
         </div>
+        <p className={styles.pricingTeaser}>
+          Subscription-based, scoped to your protocol size and release cadence.{' '}
+          <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
+            DM us on X
+          </a>{' '}
+          for a quote.
+        </p>
       </div>
     </div>
   );
@@ -185,24 +202,24 @@ function ProcessSection() {
 
 function AuditedBy() {
     return (
-      <div className="container text--center margin-top--xl margin-bottom--xl">
+      <div id="trusted-by" className="container text--center margin-top--xl margin-bottom--xl">
         <p style={{opacity: 0.6, fontWeight: 'bold', textTransform: 'uppercase'}}>Trusted By</p>
         <div className={styles.trustBadgeRow}>
           <span className={styles.trustBadge}>
             <a href="https://piggybank.fi" target="_blank" rel="noopener noreferrer">
-              <img src="/img/piggybank.svg" alt="PiggyBank" style={{height: 160, verticalAlign: 'middle', marginRight: 10}} />
+              <img src="/img/piggybank.svg" alt="PiggyBank logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               PiggyBank
             </a>
           </span>
           <span className={styles.trustBadge}>
             <a href="https://x.com/domin8Arena" target="_blank" rel="noopener noreferrer">
-              <img src="/img/domin8.png" alt="Domin8" style={{height: 160, verticalAlign: 'middle', marginRight: 10}} />
+              <img src="/img/domin8.png" alt="Domin8 logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               Domin8
             </a>
           </span>
           <span className={styles.trustBadge}>
             <a href="https://www.bill-z.com/" target="_blank" rel="noopener noreferrer">
-              <img src="/img/billz.jpg" alt="Billz" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
+              <img src="/img/billz.jpg" alt="Billz logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               Billz
             </a>
           </span>
@@ -251,12 +268,6 @@ export default function Home() {
       description="Continuous auditing for Solana smart contracts, with Formal Verification & AI">
       <HomepageHeader />
       <main>
-        <div className={styles.trustBadgeRow} style={{ marginTop: 60 }}>
-          <div className={styles.trustBadge}>
-            🏆 Honorable Mention @ <a href="https://blog.colosseum.com/announcing-the-winners-of-the-solana-cypherpunk-hackathon/">Solana Colosseum Hackathon</a>
-          </div>
-        </div>
-
         <section className={styles.features} style={{ marginBottom: '6rem', marginTop: '6rem' }}>
           <div className="container">
             <div className="row">
@@ -271,7 +282,7 @@ export default function Home() {
         <AuditedBy />
         <SupportedBy />
 
-        <section className={styles.ctaSection}>
+        <section id="contact" className={styles.ctaSection}>
             <div className="container text--center margin-bottom--xl">
                 <Heading as="h2">
                   Ready to secure your protocol?
@@ -281,8 +292,8 @@ export default function Home() {
                 </p>
                 <Link
                     className="button button--primary button--lg"
-                    to="mailto:contact@excalead.com">
-                    Contact Us for a Quote
+                    to={CONTACT_URL}>
+                    DM us on X for a Quote
                 </Link>
             </div>
         </section>
