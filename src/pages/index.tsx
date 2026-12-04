@@ -1,6 +1,7 @@
 import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
@@ -10,7 +11,7 @@ import styles from './index.module.css';
 // 🐧 CONFIGURATION & DATA
 // -------------------------------------------------------
 
-const CONTACT_URL = 'https://x.com/excalead';
+const CONTACT_URL = 'mailto:contact@formal.land';
 
 const FEATURES = [
   {
@@ -124,7 +125,7 @@ function HomepageHeader() {
             style={{marginTop: '8px'}}
             to={CONTACT_URL}
           >
-            DM us on X 🕵️
+            Email us about an audit 🕵️
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
@@ -190,8 +191,8 @@ function ProcessSection() {
         </div>
         <p className={styles.pricingTeaser}>
           Subscription-based, scoped to your protocol size and release cadence.{' '}
-          <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">
-            DM us on X
+          <a href={CONTACT_URL}>
+            Email us
           </a>{' '}
           for a quote.
         </p>
@@ -207,19 +208,19 @@ function AuditedBy() {
         <div className={styles.trustBadgeRow}>
           <span className={styles.trustBadge}>
             <a href="https://piggybank.fi" target="_blank" rel="noopener noreferrer">
-              <img src="/img/piggybank.svg" alt="PiggyBank logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
+              <img src={useBaseUrl('/img/piggybank.svg')} alt="PiggyBank logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               PiggyBank
             </a>
           </span>
           <span className={styles.trustBadge}>
             <a href="https://x.com/domin8Arena" target="_blank" rel="noopener noreferrer">
-              <img src="/img/domin8.png" alt="Domin8 logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
+              <img src={useBaseUrl('/img/domin8.png')} alt="Domin8 logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               Domin8
             </a>
           </span>
           <span className={styles.trustBadge}>
             <a href="https://www.bill-z.com/" target="_blank" rel="noopener noreferrer">
-              <img src="/img/billz.jpg" alt="Billz logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
+              <img src={useBaseUrl('/img/billz.jpg')} alt="Billz logo" style={{height: 140, verticalAlign: 'middle', marginRight: 10}} />
               Billz
             </a>
           </span>
@@ -241,13 +242,13 @@ function SupportedBy() {
           {/* Add supporting teams' logos here */}
           <span className={styles.trustBadge} style={{ marginTop: 24 }}>
             <a href="https://fr.superteam.fun" target="_blank" rel="noopener noreferrer">
-              <img src="/img/superteam_france.jpg" alt="Superteam France" style={{height: 96, verticalAlign: 'middle', marginRight: 24}} />
+              <img src={useBaseUrl('/img/superteam_france.jpg')} alt="Superteam France" style={{height: 96, verticalAlign: 'middle', marginRight: 24}} />
               Superteam France
             </a>
           </span>
           <span className={styles.trustBadge} style={{ marginTop: 24 }}>
             <a href="https://formal.land/" target="_blank" rel="noopener noreferrer">
-              <img src="/img/formal-land.png" alt="Formal Land" style={{height: 96, verticalAlign: 'middle', marginRight: 24}} />
+              <img src={useBaseUrl('/img/formal-land.png')} alt="Formal Land" style={{height: 96, verticalAlign: 'middle', marginRight: 24}} />
               Formal Land
             </a>
           </span>
@@ -293,7 +294,7 @@ export default function Home() {
                 <Link
                     className="button button--primary button--lg"
                     to={CONTACT_URL}>
-                    DM us on X for a Quote
+                    Email us for a quote
                 </Link>
             </div>
         </section>
